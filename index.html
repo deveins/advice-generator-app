@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <title>Advice generator app</title>
+</head>
+
+<body>
+
+  <div class="app container">
+    <main>
+      <section class="advice-card">
+        <header class="advice-card__header">
+          <p class="advice-id"></p>
+          <div class="advice-card__actions">
+            <button class="advice-card__action" data-view="history" aria-label="Show History">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">  
+                <circle cx="12" cy="12" r="10"/>  
+                <polyline points="12 6 12 12 16 14"/>  
+              </svg>
+            </button>
+            <button class="advice-card__action" data-view="favorites" aria-label="Show Favorites">
+              <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">  
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>  
+              </svg> 
+            </button>
+          </div>
+        </header>
+
+        <p class="advice-card__text"></p>
+
+        <button class="favorite-btn" id="favorite-btn" aria-label="Add to favorites">
+          <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">  
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>  
+          </svg>  
+          <span id="favorite-text">Save to favorites </span>
+        </button>
+
+        <div class="advice-card__divider">
+          <picture>
+            <source media="(min-width: 700px)" srcset="/images/pattern-divider-desktop.svg" />
+            <img src="/images/pattern-divider-mobile.svg" alt="">
+          </picture>
+        </div>
+
+        <div class="advice-card__generate">
+          <button class="generate-advice-btn" id="generate-advice-btn">
+            <img src="/images/icon-dice.svg" alt="" width="24" height="24">
+          </button>
+        </div>
+      </section>
+
+      <section class="history-card hidden">
+        <header class="history-card__header">
+          <button class="back-btn" data-view="quote" aria-label="Back to advice">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <div class="history-card__actions">
+            <button class="history-card__action active">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">  
+                <circle cx="12" cy="12" r="10"/>  
+                <polyline points="12 6 12 12 16 14"/>  
+              </svg>
+              History
+            </button>
+            <button class="history-card__action" data-view="favorites" aria-label="Show Favorites">
+              <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">  
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>  
+              </svg> 
+              Saved
+            </button>
+          </div>
+        </header>
+        <div class="history-card__top">
+          <h1 class="history-card__title">RECENT</h1>
+          <button class="history-card__clear">CLEAR ALL</button>
+        </div>
+        <div class="history-card__list"></div>
+        <div class="history-card__empty hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">  
+            <circle cx="12" cy="12" r="10"/>  
+            <polyline points="12 6 12 12 16 14"/>  
+          </svg>
+          <div class="history-card__empty-text">
+            <p>No history yet.</p>
+            <p>Generate some advice!</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="saved-card hidden">
+        <header class="saved-card__header">
+          <button class="back-btn" data-view="quote" aria-label="Back to advice">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <div class="saved-card__actions">
+            <button class="saved-card__action" data-view="history" aria-label="Show History">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">  
+                <circle cx="12" cy="12" r="10"/>  
+                <polyline points="12 6 12 12 16 14"/>  
+              </svg>
+              History
+            </button>
+            <button class="saved-card__action active">
+              <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">  
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>  
+              </svg> 
+              Saved
+            </button>
+          </div>
+        </header>
+        <div class="saved-card__top">
+          <h1 class="saved-card__title">SAVED</h1>
+          <button class="saved-card__clear">CLEAR ALL</button>
+        </div>
+        <div class="saved-card__list"></div>
+        <div class="saved-card__empty hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">  
+            <circle cx="12" cy="12" r="10"/>  
+            <polyline points="12 6 12 12 16 14"/>  
+          </svg>
+          <div class="saved-card__empty-text">
+            <p>Nothing saved yet.</p>
+            <p>Star an advice to keep it.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
